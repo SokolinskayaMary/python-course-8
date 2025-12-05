@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Веб-калькулятор</title>
+    <link rel="stylesheet" href="styles1.css">
+</head>
+<body>
+    <h1>Интерактивный веб-калькулятор</h1>
+
+    <main class="calc-container">
+        <section class="calc-main">
+            <div class="calc-display-wrapper">
+                <input
+                    type="text"
+                    id="calc-display"
+                    class="calc-display"
+                    readonly
+                    aria-label="Поле вывода результата"
+                >
+            </div>
+
+            <div class="calc-buttons">
+                <!-- Первая строка -->
+                <button class="btn btn-func btn-clear common-button" data-action="clear">C</button>
+                <button class="btn btn-func btn-backspace common-button" data-action="backspace">⌫</button>
+                <button class="btn btn-op common-button" data-value="/">÷</button>
+                <button class="btn btn-op common-button" data-value="*">×</button>
+
+                <!-- Вторая строка -->
+                <button class="btn btn-digit common-button" data-value="7">7</button>
+                <button class="btn btn-digit common-button" data-value="8">8</button>
+                <button class="btn btn-digit common-button" data-value="9">9</button>
+                <button class="btn btn-op common-button" data-value="-">−</button>
+
+                <!-- Третья строка -->
+                <button class="btn btn-digit common-button" data-value="4">4</button>
+                <button class="btn btn-digit common-button" data-value="5">5</button>
+                <button class="btn btn-digit common-button" data-value="6">6</button>
+                <button class="btn btn-op common-button" data-value="+">+</button>
+
+                <!-- Четвёртая строка -->
+                <button class="btn btn-digit common-button" data-value="1">1</button>
+                <button class="btn btn-digit common-button" data-value="2">2</button>
+                <button class="btn btn-digit common-button" data-value="3">3</button>
+                <button class="btn btn-equal common-button" data-action="equal">=</button>
+
+                <!-- Пятая строка -->
+                <button class="btn btn-digit btn-zero common-button" data-value="0">0</button>
+                <button class="btn btn-digit common-button" data-value=".">.</button>
+            </div>
+        </section>
+
+        <section class="calc-sidebar">
+            <div class="history-header">
+                <h2>История операций</h2>
+                <button id="clear-history-btn" class="btn btn-history-clear common-button">
+                    Очистить историю
+                </button>
+            </div>
+            <div id="history-list" class="history-list"></div>
+
+            <div class="analytics">
+                <h3>Аналитика</h3>
+                <ul class="analytics-list">
+                    <li>Количество операций: <span id="analytics-count">0</span></li>
+                    <li>Сумма результатов: <span id="analytics-sum">0</span></li>
+                    <li>Средний результат: <span id="analytics-avg">0</span></li>
+                    <li>Минимальный результат: <span id="analytics-min">—</span></li>
+                    <li>Максимальный результат: <span id="analytics-max">—</span></li>
+                    <li>Последний результат: <span id="analytics-last">—</span></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="calculator.js"></script>
+</body>
+</html>
